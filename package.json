@@ -1,0 +1,14 @@
+{
+  "name": "berk-compile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Berk Compile, a local-first web-based LaTeX studio.",
+  "author": "Münir Berk BABAL",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

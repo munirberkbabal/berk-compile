@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0b0f" />
+    <title>Berk Compile · Local-First LaTeX Studio</title>
+    <meta name="description" content="Write LaTeX in your browser, import Overleaf ZIP projects directly, auto-install missing TeX Live packages, and compile crisp PDFs locally." />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" />
+    <link rel="stylesheet" href="/marketing.css?v=3" />
+    <script>if(localStorage.getItem("texora-theme")==="light")document.documentElement.classList.add("light-theme");</script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="/" aria-label="Berk Compile Home">
+        <span class="logo-mark"><img src="/logo-transparent.png" alt="" style="width: 100%; height: 100%; object-fit: contain; display: block;" /></span>
+        <span><strong>Berk Compile</strong><small>LaTeX Studio</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#product">Product</a>
+        <a href="#features">Features</a>
+        <a href="#security">Privacy</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle-btn" id="homeThemeToggle" type="button" title="Toggle Dark/Light Theme" aria-label="Toggle theme">◑</button>
+        <div class="guest-actions" id="guestActions">
+          <button class="text-button" data-auth="login">Sign in</button>
+          <button class="button button-dark" data-auth="register">Get started</button>
+        </div>
+        <div class="user-navigation" id="userNavigation">
+          <button class="user-menu-button" id="userMenuButton">
+            <span class="header-avatar" id="headerAvatar">BC</span>
+            <span class="header-user-copy"><strong id="headerUserName">User</strong><small>Workspace</small></span>
+            <span class="chevron">⌄</span>
+          </button>
+          <div class="user-popover" id="userPopover">
+            <div class="popover-user"><strong id="popoverUserName">User</strong><span id="popoverUserEmail">—</span></div>
+            <a href="/dashboard"><span>▦</span>Go to My Projects</a>
+            <button id="homeLogoutButton"><span>↪</span>Sign out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span>Built for serious academic writing</div>
+          <h1>Write your ideas.<br /><em>Berk Compile</em> handles the rest.</h1>
+          <p>Combine the full power of TeX Live with a fast, local-first studio. Drop in any Overleaf ZIP, edit multi-file projects, and compile real PDFs right on your machine.</p>
+          <div class="hero-actions">
+            <button class="button button-primary button-large" data-auth="register">Open your local workspace <span>→</span></button>
+            <a class="button button-light button-large" href="#product">Explore the studio</a>
+          </div>
+          <div class="trust-row">
+            <span><i>✓</i>Overleaf ZIP compatible</span>
+            <span><i>✓</i>Real TeX Live + auto-tlmgr</span>
+            <span><i>✓</i>100% local &amp; private</span>
+          </div>
+        </div>
+
+        <div class="product-window" id="product">
+          <div class="window-top">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <span>Research Paper · Berk Compile</span>
+            <div class="window-status"><i></i>Saved</div>
+          </div>
+          <div class="window-body">
+            <aside class="mock-sidebar">
+              <div class="mock-project"><span>R</span><div><b>Research Paper</b><small>3 files</small></div></div>
+              <p>FILES</p>
+              <div class="mock-file active"><i>TEX</i>main.tex</div>
+              <div class="mock-file"><i>BIB</i>references.bib</div>
+              <div class="mock-file"><i>MD</i>notes.md</div>
+            </aside>
+            <div class="mock-editor">
+              <div class="mock-tab"><b>TEX</b>main.tex</div>
+              <pre><span class="line">1</span><span class="command">\documentclass</span>{article}
+<span class="line">2</span><span class="command">\usepackage</span>{amsmath}
+<span class="line">3</span>
+<span class="line">4</span><span class="command">\title</span>{The Future of Knowledge}
+<span class="line">5</span><span class="command">\author</span>{Münir Berk BABAL}
+<span class="line">6</span>
+<span class="line">7</span><span class="command">\begin</span>{document}
+<span class="line">8</span><span class="command">\maketitle</span>
+<span class="line">9</span>
+<span class="line">10</span><span class="command">\section</span>{Introduction}
+<span class="line">11</span>Great tools shorten the distance to clarity.
+<span class="line">12</span><span class="command">\end</span>{document}</pre>
+            </div>
+            <div class="mock-preview">
+              <div class="preview-bar"><b>PDF Preview</b><span><i></i>Compiled</span></div>
+              <article class="paper">
+                <h3>The Future of Knowledge</h3>
+                <p class="author">Münir Berk BABAL · 2026</p>
+                <h4>1. Introduction</h4>
+                <p>Great tools shorten the distance to clarity. Berk Compile removes friction from academic writing and local TeX Live workflows.</p>
+                <div class="equation">e<sup>iπ</sup> + 1 = 0</div>
+                <h4>2. Conclusion</h4>
+                <p>Writing, compiling, and inspecting diagnostics now live in one seamless local workflow.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="proof-strip">
+        <span>Theses</span><i></i><span>Academic Papers</span><i></i><span>Technical Reports</span><i></i><span>Overleaf CVs</span>
+      </section>
+
+      <section class="feature-section" id="features">
+        <div class="section-intro">
+          <span class="section-kicker">Your workspace, reimagined</span>
+          <h2>LaTeX was always powerful.<br />Now it is effortless too.</h2>
+          <p>Berk Compile turns complex TeX Live toolchains into a focused, Overleaf-grade local studio.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card feature-large">
+            <div class="feature-icon green">⌘</div>
+            <div><span>Live compilation</span><h3>See results as you write.</h3><p>Compile with pdfLaTeX, XeLaTeX, or LuaLaTeX automatically, with on-demand TinyTeX package installation and clickable error diagnostics.</p></div>
+            <div class="compile-visual"><div><i></i><span>Compiling main.tex</span><b>1.2s</b></div><div class="compile-success">✓ PDF compiled successfully</div></div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon blue">▤</div>
+            <span>Overleaf ZIP ready</span><h3>Import &amp; export seamlessly.</h3><p>Upload any Overleaf ZIP with subfolders, figures, and bibliographies, switch main .tex files, and export back to ZIP anytime.</p>
+          </article>
+          <article class="feature-card" id="security">
+            <div class="feature-icon amber">◆</div>
+            <span>Local-first privacy</span><h3>Your work stays yours.</h3><p>All accounts, projects, and PDFs stay on your own machine with atomic storage and zero cloud lock-in.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <div><span class="section-kicker light">Ready to write?</span><h2>Your next breakthrough<br />starts with a clean page.</h2></div>
+        <button class="button button-white button-large" data-auth="register">Launch Berk Compile <span>→</span></button>
+      </section>
+    </main>
+
+    <footer>
+      <a class="logo footer-logo" href="/"><span class="logo-mark"><img src="/logo-transparent.png" alt="" style="width: 100%; height: 100%; object-fit: contain; display: block;" /></span><span><strong>Berk Compile</strong><small>LaTeX Studio</small></span></a>
+      <p>An open, local-first LaTeX studio crafted with care for researchers, students, and engineers.</p>
+      <span>© 2026 Berk Compile · Crafted by <strong>Münir Berk BABAL</strong></span>
+    </footer>
+
+    <div class="auth-backdrop" id="authBackdrop">
+      <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button class="close-button" id="authClose" aria-label="Close">×</button>
+        <div class="auth-brand"><span class="logo-mark"><img src="/logo-transparent.png" alt="" style="width: 100%; height: 100%; object-fit: contain; display: block;" /></span></div>
+        <div class="auth-heading"><span id="authEyebrow">Welcome back</span><h2 id="authTitle">Sign in to Berk Compile</h2><p id="authDescription">Continue working on your LaTeX projects.</p></div>
+        <div class="auth-tabs"><button data-auth-tab="login" class="active">Sign in</button><button data-auth-tab="register">Create account</button></div>
+        <form id="authForm">
+          <label class="auth-field register-field" for="authName"><span>Full name</span><input id="authName" autocomplete="name" placeholder="Alex Rivera" /></label>
+          <label class="auth-field" for="authEmail"><span>Email</span><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
+          <label class="auth-field" for="authPassword"><span>Password</span><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters" minlength="8" required /></label>
+          <p class="auth-error" id="authError"></p>
+          <button class="button button-primary auth-submit" id="authSubmit" type="submit">Sign in <span>→</span></button>
+        </form>
+        <p class="auth-note">All account data is stored locally on this machine using salted scrypt hashes.</p>
+      </section>
+    </div>
+    <script src="/marketing.js?v=5"></script>
+  </body>
+</html>

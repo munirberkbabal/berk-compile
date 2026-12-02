@@ -1,0 +1,16 @@
+# Local user data, accounts, sessions, and projects (NEVER commit)
+data/
+*.json.tmp
+
+# Auto-provisioned local runtimes
+.runtime/
+node_modules/
+
+# Secrets, environment & logs
+.env
+.env.*
+*.log
+
+# OS / editor junk
+.DS_Store
+Thumbs.db

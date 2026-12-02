@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects · Berk Compile</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" />
+    <link rel="stylesheet" href="/dashboard.css?v=5" />
+    <script>if(localStorage.getItem("texora-theme")==="light")document.documentElement.classList.add("light-theme");</script>
+  </head>
+  <body>
+    <aside class="dash-sidebar">
+      <a class="logo" href="/"><span class="logo-mark"><img src="/logo-transparent.png" alt="" style="width: 100%; height: 100%; object-fit: contain; display: block;" /></span><span><strong>Berk Compile</strong><small>LaTeX Studio</small></span></a>
+      <nav>
+        <a class="active" href="/dashboard"><span>▦</span>My Projects</a>
+        <button id="templatesButton"><span>◇</span>Templates &amp; ZIP</button>
+        <button id="sharedButton"><span>⌁</span>Shared with me</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button id="themeToggleButton" type="button"><span>◑</span>Switch theme</button>
+        <button id="settingsButton"><span>⚙</span>Settings</button>
+        <a href="/"><span>↗</span>Home</a>
+        <div class="user-card"><div class="avatar" id="avatar">BC</div><div><strong id="userName">User</strong><span id="userEmail">—</span></div><button id="logoutButton" title="Sign out">↪</button></div>
+      </div>
+    </aside>
+    <main class="dash-main">
+      <header class="dash-header">
+        <div><span class="kicker">Workspace</span><h1>My Projects</h1><p>Create, import from Overleaf, edit, and compile your LaTeX documents locally.</p></div>
+        <button class="primary-button" id="newProjectButton"><span>＋</span>New project</button>
+      </header>
+      <section class="stats">
+        <article><span>Total projects</span><strong id="projectCount">0</strong><i class="green">▦</i></article>
+        <article><span>Total files</span><strong id="totalFiles">0</strong><i class="blue">▤</i></article>
+        <article><span>Engine status</span><strong class="status-text"><b></b>Online</strong><i class="amber">◆</i></article>
+      </section>
+      <section class="projects-section">
+        <div class="section-heading"><div><h2>Recent projects</h2><span>Sorted by last updated</span></div><div class="search"><span>⌕</span><input id="projectSearch" placeholder="Search projects" /></div></div>
+        <div class="project-grid" id="projectGrid"></div>
+      </section>
+    </main>
+    <div class="modal-backdrop" id="modalBackdrop">
+      <section class="modal">
+        <button class="close-button" id="modalClose">×</button>
+        <span class="modal-kicker">New document</span><h2>Create new project</h2><p>Start writing right away with a clean LaTeX article.</p>
+        <form id="projectForm"><label>Project name<input id="projectName" value="New Academic Paper" required /></label><div class="modal-actions"><button type="button" class="secondary-button" id="cancelProject">Cancel</button><button class="primary-button" type="submit">Create project <span>→</span></button></div></form>
+      </section>
+    </div>
+    <div class="modal-backdrop" id="renameBackdrop">
+      <section class="modal">
+        <button class="close-button" id="renameClose">×</button>
+        <span class="modal-kicker">Project settings</span><h2>Rename project</h2><p>The new name will appear on the dashboard and inside the editor.</p>
+        <form id="renameForm"><label>Project name<input id="renameProjectName" required /></label><div class="modal-actions"><button type="button" class="secondary-button" id="cancelRename">Cancel</button><button class="primary-button" type="submit">Save changes</button></div></form>
+      </section>
+    </div>
+    <div class="modal-backdrop" id="settingsBackdrop">
+      <section class="modal" style="max-width: 520px;">
+        <button class="close-button" id="settingsClose">×</button>
+        <span class="modal-kicker">Workspace</span>
+        <h2>Settings</h2>
+        <p>Manage your local profile information.</p>
+
+        <form id="settingsForm">
+          <div style="max-height: 380px; overflow-y: auto; padding-right: 8px; margin-top: 15px; display: flex; flex-direction: column; gap: 15px;">
+            <div>
+              <h3 style="font-size: 13px; text-transform: uppercase; color: var(--accent); margin: 0 0 10px 0; letter-spacing: 0.5px;">Profile Details</h3>
+              <label style="display: grid; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink-muted);">Full name
+                <input id="settingsUserName" style="height: 40px; padding: 0 12px; border: 1px solid var(--border-md); border-radius: var(--radius-sm); color: var(--ink); background: rgba(255,255,255,.04); outline: 0; font-size: 13px;" required />
+              </label>
+              <label style="display: grid; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink-muted); margin-top: 10px;">Email
+                <input id="settingsUserEmail" type="email" style="height: 40px; padding: 0 12px; border: 1px solid var(--border-md); border-radius: var(--radius-sm); color: var(--ink); background: rgba(255,255,255,.04); outline: 0; font-size: 13px;" required />
+              </label>
+            </div>
+          </div>
+          <div class="modal-actions" style="margin-top: 20px;">
+            <button type="button" class="secondary-button" id="cancelSettings">Cancel</button>
+            <button class="primary-button" type="submit">Save settings</button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <div class="modal-backdrop" id="templatesModalBackdrop">
+      <section class="modal" style="max-width: 600px; width: 90%;">
+        <button class="close-button" id="templatesClose">×</button>
+        <span class="modal-kicker">Create Project</span>
+        <h2>Start a New Project</h2>
+        <p style="margin-bottom: 20px;">Begin with a blank document or import an existing Overleaf / LaTeX project (.zip).</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 20px;">
+          <div class="template-card active" data-template="article" style="border: 2px solid var(--accent); border-radius: var(--radius); padding: 18px; background: rgba(124,106,240,.06); cursor: pointer; transition: var(--t); display: flex; flex-direction: column; gap: 10px;">
+            <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(76,201,240,.1); color: var(--accent-2); display: grid; place-items: center; font-size: 20px;">▤</div>
+            <h3 style="margin: 0; font-size: 15px;">Blank Project (Article)</h3>
+            <p style="margin: 0; font-size: 11px; color: var(--ink-muted); line-height: 1.4; flex-grow: 1;">A clean academic LaTeX article preconfigured with geometry and amsmath.</p>
+          </div>
+
+          <div class="template-card" data-template="zip" style="border: 2px solid var(--border-md); border-radius: var(--radius); padding: 18px; background: rgba(255,255,255,.02); cursor: pointer; transition: var(--t); display: flex; flex-direction: column; gap: 10px;">
+            <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(243,102,25,.1); color: #f36619; display: grid; place-items: center; font-size: 20px;">📁</div>
+            <h3 style="margin: 0; font-size: 15px;">Import Overleaf / LaTeX ZIP</h3>
+            <p style="margin: 0; font-size: 11px; color: var(--ink-muted); line-height: 1.4; flex-grow: 1;">Upload a .zip exported directly from Overleaf; main file, engine, and missing packages are handled automatically.</p>
+          </div>
+        </div>
+
+        <form id="templateProjectForm" style="border-top: 1px solid var(--border); padding-top: 20px;">
+          <input type="hidden" id="selectedTemplateId" value="article" />
+
+          <div id="zipUploadField" style="display: none; flex-direction: column; gap: 7px; margin-bottom: 15px;">
+            <span style="font-size: 12px; font-weight: 600; color: var(--ink-muted);">Project ZIP Archive</span>
+            <input type="file" id="templateZipFile" accept=".zip" style="height: 44px; padding: 10px 12px; border: 1px solid var(--border-md); border-radius: var(--radius-sm); color: var(--ink); background: rgba(255,255,255,.04); outline: 0; font-size: 13px;" />
+          </div>
+
+          <label style="display: grid; gap: 7px; font-size: 12px; font-weight: 600; color: var(--ink-muted);">Project Name
+            <input id="templateProjectName" style="height: 44px; padding: 0 12px; border: 1px solid var(--border-md); border-radius: var(--radius-sm); color: var(--ink); background: rgba(255,255,255,.04); outline: 0; font-size: 13px;" value="New LaTeX Project" required />
+          </label>
+          <div class="modal-actions" style="margin-top: 20px;">
+            <button type="button" class="secondary-button" id="cancelTemplateProject">Cancel</button>
+            <button class="primary-button" type="submit">Create project <span>→</span></button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <div class="project-menu" id="projectMenu">
+      <button data-action="open"><span>↗</span>Open project</button>
+      <button data-action="rename"><span>✎</span>Rename</button>
+      <button data-action="delete" class="danger"><span>×</span>Delete project</button>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="/jszip.min.js"></script>
+    <script src="/dashboard.js?v=6"></script>
+  </body>
+</html>
